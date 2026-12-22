@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devine la photo</title>
+<style>
+  :root { --fond:#12102a; --carte:#1e1b40; --accent:#ffcc33; --rose:#ff4f8b; --texte:#f5f4ff; --doux:#a9a5d1; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--fond); color:var(--texte); font-family:"Segoe UI", system-ui, sans-serif; }
+  [hidden] { display:none !important; }
+  button { font:inherit; font-weight:600; color:var(--texte); background:#34305f; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; }
+  button:hover { filter:brightness(1.25); }
+  button:disabled { opacity:.4; cursor:default; }
+  button.principal { background:var(--accent); color:#221a00; }
+  h1 { margin:0 0 4px; font-size:44px; color:var(--accent); }
+  h2 { font-size:18px; margin:24px 0 10px; }
+
+  #accueil, #fin { height:100%; overflow:auto; padding:32px 16px; }
+  .boite { max-width:820px; margin:0 auto; background:var(--carte); border-radius:20px; padding:32px; }
+  .modes { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+  .modes button { padding:18px 8px; border:3px solid transparent; }
+  .modes button.choisi { border-color:var(--accent); background:#45407d; }
+  .modes small { display:block; font-weight:400; color:var(--doux); margin-top:4px; }
+  .joueurs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  input[type=text] { font:inherit; padding:10px 12px; border-radius:10px; border:2px solid #45407d; background:var(--fond); color:var(--texte); width:100%; }
+  input[type=range] { accent-color:var(--accent); vertical-align:middle; width:260px; max-width:100%; }
+  #etat { color:var(--doux); }
+  .themes { display:flex; flex-wrap:wrap; gap:8px; }
+  .themes button { border:3px solid transparent; padding:7px 14px; }
+  .themes button.choisi { border-color:var(--accent); background:#45407d; }
+
+  #jeu { height:100%; display:grid; grid-template-columns:1fr 290px; grid-template-rows:minmax(0,1fr) auto; }
+  #scene { position:relative; background:#000; min-height:0; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; }
+  #compteur { position:absolute; top:12px; left:16px; background:#000b; padding:4px 14px; border-radius:8px; font-size:22px; }
+  #barre { position:absolute; left:0; bottom:0; height:8px; background:var(--accent); width:0; }
+  #reponse { position:absolute; left:50%; bottom:32px; transform:translateX(-50%); background:var(--rose); padding:8px 40px; border-radius:14px; font-size:clamp(28px, 4vw, 64px); font-weight:700; white-space:nowrap; }
+  #scores { grid-row:1 / span 2; grid-column:2; background:var(--carte); padding:14px; overflow:auto; }
+  .joueur { display:grid; grid-template-columns:1fr auto auto; gap:6px; align-items:center; background:var(--fond); border-radius:12px; padding:8px 10px; margin-bottom:8px; }
+  .joueur .nom { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .joueur .pts { font-size:28px; font-weight:700; color:var(--accent); min-width:36px; text-align:right; grid-row:span 2; grid-column:3; }
+  .joueur .btns { grid-column:1 / span 2; display:flex; gap:6px; }
+  .joueur button { padding:4px 14px; }
+  #commandes { grid-column:1; display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; }
+  #commandes input[type=range] { width:160px; }
+  #commandes select { font:inherit; padding:8px 10px; border-radius:10px; background:#34305f; color:var(--texte); border:0; }
+  #secret, #verdict { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; text-align:center; padding:24px; background:#0b0a1c; }
+  #secretTitre { font-size:clamp(32px, 5vw, 80px); font-weight:700; color:var(--accent); }
+  #secretGros { font-size:clamp(64px, 12vw, 200px); font-weight:800; line-height:1.1; }
+  #secretTexte { font-size:clamp(20px, 2.5vw, 36px); color:var(--doux); }
+  #verdict { inset:auto 0 130px 0; margin:0 auto; width:max-content; max-width:95%; background:var(--carte); border:3px solid var(--accent); border-radius:18px; flex-direction:row; flex-wrap:wrap; gap:12px; padding:14px 20px; font-size:24px; }
+  .classement { display:flex; justify-content:space-between; font-size:26px; background:var(--fond); border-radius:12px; padding:10px 20px; margin-bottom:8px; }
+</style>
+</head>
+<body>
+
+<section id="accueil">
+  <div class="boite">
+    <h1>Devine la photo</h1>
+    <div id="etat"></div>
+
+    <h2>Type de jeu</h2>
+    <div class="modes" id="modes">
+      <button data-mode="zoom" class="choisi">Dézoom<small>de très près à loin</small></button>
+      <button data-mode="flou">Flou<small>l'image se précise</small></button>
+      <button data-mode="tuiles">Tuiles<small>case par case</small></button>
+      <button data-mode="pixel">Pixels<small>gros carrés</small></button>
+      <button data-mode="mixte">Mixte<small>au hasard</small></button>
+    </div>
+
+    <h2>Thèmes <small style="font-weight:400; color:var(--doux)">(facultatif, plusieurs choix possibles; aucun = toutes les photos)</small></h2>
+    <div class="themes" id="themes"></div>
+
+    <h2>Durée du dévoilement : <span class="valDuree"></span></h2>
+    <input type="range" class="duree" min="5" max="90" value="30">
+
+    <h2>Joueurs (maximum 8)</h2>
+    <div class="joueurs" id="noms"></div>
+
+    <p style="margin-top:28px">
+      <button class="principal" id="demarrer" disabled>Démarrer la partie</button>
+      <button id="choisirDossier">Choisir le dossier des photos</button>
+      <input type="file" id="dossier" webkitdirectory multiple hidden>
+    </p>
+  </div>
+</section>
+
+<section id="jeu" hidden>
+  <div id="scene">
+    <canvas id="toile"></canvas>
+    <div id="compteur"></div>
+    <div id="reponse" hidden></div>
+    <div id="barre"></div>
+  </div>
+  <aside id="scores"></aside>
+  <div id="commandes">
+    <button id="pause">Pause</button>
+    <button id="reveler" class="principal">Réponse</button>
+    <button id="suivant">Photo suivante</button>
+    <button id="recommencer">Rejouer l'effet</button>
+    <button id="verifier" title="Touche V">Vérifier une réponse</button>
+    <label>Type <select id="choixMode">
+      <option value="zoom">Dézoom</option><option value="flou">Flou</option><option value="tuiles">Tuiles</option>
+      <option value="pixel">Pixels</option><option value="mixte">Mixte</option>
+    </select></label>
+    <label>Durée <input type="range" class="duree" min="5" max="90" value="30"> <span class="valDuree"></span></label>
+    <button id="plein">Plein écran</button>
+    <button id="terminer">Terminer</button>
+  </div>
+</section>
+
+<div id="secret" hidden>
+  <div id="secretTitre"></div>
+  <div id="secretGros"></div>
+  <div id="secretTexte"></div>
+  <button id="annuler">Annuler (Échap)</button>
+</div>
+<div id="verdict" hidden>
+  <span>Est-ce la bonne réponse?</span>
+  <button id="bonne" class="principal">Oui, bonne réponse (O)</button>
+  <button id="mauvaise">Non, on continue (N)</button>
+</div>
+
+<section id="fin" hidden>
+  <div class="boite">
+    <h1>Classement final</h1>
+    <div id="classement"></div>
+    <p><button class="principal" id="nouvelle">Nouvelle partie</button></p>
+  </div>
+</section>
+
+<script src="photos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const toile = $('toile');
+const ctx = toile.getContext('2d');
+
+let photos = (window.PHOTOS || []).map(p => ({ src: encodeURIComponent(p.fichier), reponse: p.reponse }));
+const THEMES = {
+  "Êtres vivants": "Abeille|Ail|Alligator|Aloès|Amanite tue-mouches|Ananas|Ara|Arachide|Artichaut|Asperge|Aubergine|Autruche|Avocat|Axolotl|Baleine à bosse|Bambou|Banane|Baobab|Bernache du Canada|Betterave|Bison|Blaireau|Bleuet|Bourdon|Brocoli|Béluga|Cacatoès|Cactus saguaro|Calmar|Caméléon|Canard colvert|Carambole|Cardinal rouge|Caribou|Carotte|Castor|Cerf de Virginie|Cerise|Chameau de Bactriane|Chanterelle|Chat|Chauve-souris|Chenille|Cheval|Chien|Chimpanzé|Chou-fleur|Chèvre|Cigale|Cigogne blanche|Citron|Citrouille|Cobra|Coccinelle|Cochon|Cochon d'Inde|Colibri|Concombre|Coq|Corail|Crabe|Crapaud|Crevette|Cygne|Dauphin|Dindon sauvage|Dionée attrape-mouche|Dragon de Komodo|Dromadaire|Effraie des clochers|Escargot|Faucon pèlerin|Figue|Flamant rose|Fougère|Fourmi|Fourmilier géant|Fraise|Framboise|Fruit du dragon|Geai bleu|Gecko|Gingembre|Girafe|Gnou|Gorille|Goéland|Grand corbeau|Grand pic|Grand requin blanc|Grand-duc|Grenade (fruit)|Grillon|Grue du Japon|Guépard|Guêpe|Harfang des neiges|Hippocampe|Hippopotame|Homard|Huard|Hyène|Hérisson|Héron|Iguane vert|Jaguar|Kangourou|Kiwi (fruit)|Kiwi (oiseau)|Koala|Lama|Lamantin|Lapin|Lavande|Libellule|Limace|Lion|Litchi|Loup|Loutre|Lucane cerf-volant|Luciole|Lynx|Lémur catta|Léopard|Macareux moine|Manchot empereur|Mangue|Mante religieuse|Martin-pêcheur|Maïs|Melon d'eau|Merle d'Amérique|Mille-pattes|Morille|Morse|Mouche|Moufette|Moustique|Mouton|Méduse|Mésange|Noix de coco|Nénuphar|Oignon|Okapi|Orang-outan|Orange|Orchidée|Orignal|Ornithorynque|Orque|Otarie|Ours polaire|Oursin|Panda géant|Paon|Paon-du-jour|Papaye|Papillon monarque|Paresseux|Perce-oreille|Perruche|Phacochère|Phasme|Phoque|Pieuvre|Pigeon|Pissenlit|Poire|Poisson rouge|Poisson-clown|Poisson-globe|Poisson-lune|Poivron|Pomme|Pomme de terre|Porc-épic|Puma|Pygargue à tête blanche|Python|Pélican|Pêche|Radis|Raie manta|Rainette aux yeux rouges|Raisin|Raton laveur|Renard roux|Requin-marteau|Rhinocéros|Rose|Salamandre tachetée|Sanglier|Sauterelle|Scorpion|Suricate|Tamia|Tarentule|Tatou|Termite|Tigre|Tomate|Tortue verte|Toucan|Tournesol|Tulipe|Vache|Vautour|Ver de terre|Wombat|Zèbre|Âne|Écureuil gris|Éléphant|Émeu|Étoile de mer",
+  "Animaux": "Abeille|Alligator|Ara|Autruche|Axolotl|Baleine à bosse|Bernache du Canada|Bison|Blaireau|Bourdon|Béluga|Cacatoès|Calmar|Caméléon|Canard colvert|Cardinal rouge|Caribou|Castor|Cerf de Virginie|Chameau de Bactriane|Chat|Chauve-souris|Chenille|Cheval|Chien|Chimpanzé|Chèvre|Cigale|Cigogne blanche|Cobra|Coccinelle|Cochon|Cochon d'Inde|Colibri|Coq|Corail|Crabe|Crapaud|Crevette|Cygne|Dauphin|Dindon sauvage|Dragon de Komodo|Dromadaire|Effraie des clochers|Escargot|Faucon pèlerin|Flamant rose|Fourmi|Fourmilier géant|Geai bleu|Gecko|Girafe|Gnou|Gorille|Goéland|Grand corbeau|Grand pic|Grand requin blanc|Grand-duc|Grillon|Grue du Japon|Guépard|Guêpe|Harfang des neiges|Hippocampe|Hippopotame|Homard|Huard|Hyène|Hérisson|Héron|Iguane vert|Jaguar|Kangourou|Kiwi (oiseau)|Koala|Lama|Lamantin|Lapin|Libellule|Limace|Lion|Loup|Loutre|Lucane cerf-volant|Luciole|Lynx|Lémur catta|Léopard|Macareux moine|Manchot empereur|Mante religieuse|Martin-pêcheur|Merle d'Amérique|Mille-pattes|Morse|Mouche|Moufette|Moustique|Mouton|Méduse|Mésange|Okapi|Orang-outan|Orignal|Ornithorynque|Orque|Otarie|Ours polaire|Oursin|Panda géant|Paon|Paon-du-jour|Papillon monarque|Paresseux|Perce-oreille|Perruche|Phacochère|Phasme|Phoque|Pieuvre|Pigeon|Poisson rouge|Poisson-clown|Poisson-globe|Poisson-lune|Porc-épic|Puma|Pygargue à tête blanche|Python|Pélican|Raie manta|Rainette aux yeux rouges|Raton laveur|Renard roux|Requin-marteau|Rhinocéros|Salamandre tachetée|Sanglier|Sauterelle|Scorpion|Suricate|Tamia|Tarentule|Tatou|Termite|Tigre|Tortue verte|Toucan|Vache|Vautour|Ver de terre|Wombat|Zèbre|Âne|Écureuil gris|Éléphant|Émeu|Étoile de mer",
+  "Oiseaux": "Ara|Autruche|Bernache du Canada|Cacatoès|Canard colvert|Cardinal rouge|Cigogne blanche|Colibri|Coq|Cygne|Dindon sauvage|Effraie des clochers|Faucon pèlerin|Flamant rose|Geai bleu|Goéland|Grand corbeau|Grand pic|Grand-duc|Grue du Japon|Harfang des neiges|Huard|Héron|Kiwi (oiseau)|Macareux moine|Manchot empereur|Martin-pêcheur|Merle d'Amérique|Mésange|Paon|Perruche|Pigeon|Pygargue à tête blanche|Pélican|Toucan|Vautour|Émeu",
+  "Insectes et petites bêtes": "Abeille|Bourdon|Chenille|Cigale|Coccinelle|Escargot|Fourmi|Grillon|Guêpe|Libellule|Limace|Lucane cerf-volant|Luciole|Mante religieuse|Mille-pattes|Mouche|Moustique|Paon-du-jour|Papillon monarque|Perce-oreille|Phasme|Sauterelle|Scorpion|Tarentule|Termite|Ver de terre",
+  "Sous l'eau": "Baleine à bosse|Béluga|Calmar|Corail|Crabe|Crevette|Dauphin|Grand requin blanc|Hippocampe|Homard|Lamantin|Morse|Méduse|Orque|Otarie|Oursin|Phoque|Pieuvre|Poisson-clown|Poisson-globe|Poisson-lune|Raie manta|Requin-marteau|Tortue verte|Étoile de mer",
+  "À la ferme": "Charrue|Cheval|Chèvre|Cochon|Coq|Grange|Lapin|Mouton|Ruche|Silo|Tracteur|Vache|Âne|Épouvantail",
+  "Plantes et champignons": "Ail|Aloès|Amanite tue-mouches|Ananas|Arachide|Artichaut|Asperge|Aubergine|Avocat|Bambou|Banane|Baobab|Betterave|Bleuet|Brocoli|Cactus saguaro|Carambole|Carotte|Cerise|Chanterelle|Chou-fleur|Citron|Citrouille|Concombre|Dionée attrape-mouche|Figue|Fougère|Fraise|Framboise|Fruit du dragon|Gingembre|Grenade (fruit)|Kiwi (fruit)|Lavande|Litchi|Mangue|Maïs|Melon d'eau|Morille|Noix de coco|Nénuphar|Oignon|Orange|Orchidée|Papaye|Pissenlit|Poire|Poivron|Pomme|Pomme de terre|Pêche|Radis|Raisin|Rose|Tomate|Tournesol|Tulipe",
+  "Fruits et légumes": "Ail|Ananas|Arachide|Artichaut|Asperge|Aubergine|Avocat|Banane|Betterave|Bleuet|Brocoli|Carambole|Carotte|Cerise|Chou-fleur|Citron|Citrouille|Concombre|Figue|Fraise|Framboise|Fruit du dragon|Gingembre|Grenade (fruit)|Kiwi (fruit)|Litchi|Mangue|Maïs|Melon d'eau|Noix de coco|Oignon|Orange|Papaye|Poire|Poivron|Pomme|Pomme de terre|Pêche|Radis|Raisin|Tomate",
+  "Objets": "Accordéon|Accordéon diatonique|Agrafeuse|Aiguille|Aiguilles à tricoter|Aimant|Ambulance|Ampoule électrique|Ancre|Antenne parabolique|Anémomètre|Appareil auditif|Appareil photo|Aquarium|Arc|Armoire|Armure|Arroseur|Arrosoir|Ascenseur|Aspirateur|Assiette|Astrolabe|Astromobile|Autobus|Autobus scolaire|Automobile|Avion|Aviron (rame)|Aéroglisseur|Baby-foot|Backgammon|Bague|Baguettes|Baignoire|Baladeur|Balai|Balance de cuisine|Balance à plateaux|Balançoire|Balle de baseball|Balle de golf|Balle de tennis|Ballon de basketball|Ballon de soccer|Ballon gonflable|Banc|Banjo|Barbecue|Baromètre|Barrage|Barrette de mémoire|Bascule|Basson|Batterie (musique)|Batteur électrique|Bec Bunsen|Berceau|Bibliothèque (meuble)|Bigoudi|Billes|Blaireau à raser|Blocs Lego|Bobine de fil|Bocal en verre|Bol|Bongos|Boomerang|Borne d'arcade|Borne-fontaine|Botte|Boucle d'oreille|Bouclier|Bougie d'allumage|Bouilloire|Boule de quilles|Boule disco|Boule à neige|Boulier|Boussole|Bouteur|Bouée|Bouée de sauvetage|Boyau d'arrosage|Boîte de Petri|Boîte de conserve|Boîte à musique|Bracelet|Brasero|Bretelles|Broche|Brosse à cheveux|Brosse à dents|Brouette|Bureau (meuble)|Bâton de baseball|Bâton de golf|Bâton de hockey|Bécher|Béquille|Béret|Bétonnière|Cabine téléphonique|Cadenas|Cadran solaire|Cadre|Cafetière italienne|Cafetière à piston|Cage à oiseaux|Cahier|Caisse enregistreuse|Calculatrice|Calèche|Camion|Camion de pompiers|Camion à ordures|Caméscope|Canapé|Canne|Canne à pêche|Canot|Carafe|Carrousel|Carte mère|Cartes à jouer|Casque d'écoute|Casque de moto|Casque de pompier|Casque de réalité virtuelle|Casquette|Casse-noix|Casse-tête|Casserole|Cassette VHS|Cassette audio|Castagnettes|Ceinture|Cerceau|Cerf-volant|Chaise|Chaise berçante|Chaloupe|Chalumeau|Chandelle|Chapeau de cowboy|Chapeau haut-de-forme|Chariot d'épicerie|Chariot élévateur|Charnière|Charrue|Chaussette|Chaîne|Cheminée|Cheval à bascule|Chevalet|Chope|Chronomètre|Château|Château d'eau|Cintre|Cisaille à haie|Ciseau à bois|Ciseaux|Clarinette|Classeur|Classeur à anneaux|Clavecin|Cloche|Clou|Clé Allen|Clé USB|Clé à cliquet|Clôture|Coffre|Coffre à outils|Coffre-fort|Collier|Commode|Compas|Console de jeu|Contrebasse|Coquetier|Cor français|Corde|Corde à linge|Corde à sauter|Cornemuse|Coupe-ongles|Couronne|Courtepointe|Couteau de chef|Craie|Cravate|Crayon|Crayon de cire|Cric|Crochet|Cube Rubik|Cuillère|Cuillère à miel|Cuisinière|Cymbales|Câble réseau|Cône de signalisation|Deltaplane|Diable (chariot)|Diadème|Diapason|Didgeridoo|Dirigeable|Disque compact|Disque dur|Disque vinyle|Disquette|Distributrice|Djembé|Dominos|Douche|Drone|Dé à coudre|Défibrillateur|Dépanneuse|Dés|Détecteur de fumée|Détecteur de métaux|Emporte-pièce|Enclume|Encrier|Engrenage|Entonnoir|Enveloppe|Escalier en colimaçon|Escalier mécanique|Espadrille|Excavatrice|Extincteur|Faucille|Fauteuil|Fauteuil roulant|Faux|Fer à repasser|Fer à souder|Fermeture éclair|Feu de circulation|Feux d'artifice|Fil à plomb|Fiole conique|Flacon de parfum|Flipper|Fléchettes|Flûte de Pan|Flûte traversière|Flûte à bec|Fontaine|Foret|Fouet de cuisine|Foulard|Four à micro-ondes|Fourche|Fourchette|Foyer|Frisbee|Friteuse|Fusible|Fusée|Gants|Gants de boxe|Gargouille|Gaufrier|Gilet de sauvetage|Girouette|Glacière|Glissoire|Globe terrestre|Gong|Gourde|Gourdin de cirque|Gouvernail|Grande roue|Grange|Grille-pain|Grue|Guichet automatique|Guimbarde|Guitare|Hache|Haltère|Hamac|Harmonica|Harpe|Haut-parleur|Hautbois|Heurtoir de porte|Horloge coucou|Horloge grand-père|Hélice|Hélicoptère|Igloo|Imperméable|Imprimante|Interrupteur|Jeu de dames|Journal|Juke-box|Jumelles|Kaléidoscope|Karting|Kayak|Kilt|Kimono|Lampadaire|Lampe de bureau|Lampe de poche|Lampe à l'huile|Lampe à lave|Lanterne|Lavabo|Lave-vaisselle|Laveuse|Lecteur de code-barres|Lime|Lit|Lits superposés|Livre|Locomotive à vapeur|Louche|Loupe|Luge|Lunettes|Lunettes de soleil|Lustre|Lutrin|Machine à coudre|Machine à espresso|Machine à sous|Machine à écrire|Maillet|Mandoline|Mangeoire à oiseaux|Maracas|Marionnette|Marmite à pression|Marqueur|Marteau|Masque|Masque de plongée|Masse|Microphone|Microscope|Mijoteuse|Minuterie de cuisine|Miroir|Mitaines|Mocassin|Monocle|Monocycle|Montagnes russes|Montgolfière|Montre|Montre de poche|Montre intelligente|Mortier et pilon|Moteur|Motocyclette|Motomarine|Motoneige|Moule à muffins|Moulin à café|Moulin à poivre|Moulin à vent|Mousqueton|Multimètre|Médaille|Mégaphone|Mélangeur|Métier à tisser|Métronome|Navette spatiale|Niveau à bulle|Numériseur|Nœud papillon|Observatoire|Ocarina|Ordinateur portable|Oreiller|Orgue|Ourson en peluche|Ouvre-boîte|Paillasson|Paille|Palette de peintre|Palmes|Panier à pique-nique|Panneau d'arrêt|Panneau solaire|Pansement|Paquebot|Parachute|Parapluie|Paratonnerre|Parcomètre|Parka|Passoire|Patin à glace|Patins à roues alignées|Peigne|Pelle|Pelote de laine|Perceuse|Perforatrice|Phare|Piano|Pied à coulisse|Pile électrique|Pilule|Pince|Pince de cuisine|Pince à épiler|Pince-notes|Pinceau|Pioche|Pipette|Pistolet à colle|Pièce de monnaie|Piñata|Planche de surf|Planche à découper|Planche à laver|Planche à neige|Planche à repasser|Planche à roulettes|Planeur|Plume d'oie|Plumeau|Pneu|Poignée de porte|Pompe à essence|Ponceuse|Pont couvert|Pont suspendu|Porte tournante|Porte-conteneurs|Porte-documents|Porte-manteau|Porte-parapluies|Porte-poussière|Portefeuille|Pot à fleurs|Poubelle|Poulie|Poupée|Poupées russes|Pousse-pousse|Poussette|Poêle à bois|Poêle à frire|Presse-ail|Prise de courant|Prisme|Processeur|Projecteur|Prothèse|Pyramide|Pédalo|Périscope|Quad|Quille|Rabot|Radiateur|Radio|Rallonge électrique|Rapporteur d'angle|Raquette de tennis|Raquette à neige|Rasoir|Remorqueur|Ressort|Rideau|Robinet|Rondelle|Rouet|Rouge à lèvres|Rouleau compresseur|Rouleau à peinture|Rouleau à pâtisserie|Roulette|Routeur|Ruban adhésif|Ruban à mesurer|Ruche|Râpe|Règle|Réfrigérateur|Réveille-matin|Sablier|Sabot|Sac de couchage|Sac de frappe|Sac à dos|Sac à main|Salière|Salopette|Samovar|Sandale|Satellite|Savon|Saxophone|Scie|Scie circulaire|Scie à métaux|Scooter|Seau|Seau à glace|Seringue|Serre|Serre-joint|Sextant|Shaker à cocktail|Sifflet|Silo|Sitar|Skis|Sombrero|Sonnette|Soufflet|Souffleuse à neige|Soulier à talon haut|Souris d'ordinateur|Sous-marin|Spatule|Statue|Stylo à bille|Stylo-plume|Stéthoscope|Sucrier|Surligneur|Sécateur|Sécheuse|Séchoir à cheveux|Table|Table de billard|Tableau noir|Tablier|Tabouret|Taille-crayon|Tambourin|Tampon encreur|Tandem|Tapis|Tasse|Tasse à mesurer|Tensiomètre|Tente|Thermomètre|Thermos|Thermostat|Théière|Timbales|Timbre|Tipi|Tire-bouchon|Tirelire|Toilette|Tondeuse à gazon|Tonneau|Totem|Tourne-disque|Tournevis|Tracteur|Train à grande vitesse|Trampoline|Tramway|Traversier|Traîneau|Triangle (instrument)|Tricycle|Trombone (instrument)|Trombone à papier|Trompette|Tronçonneuse|Trophée|Trottinette|Trousse de premiers soins|Truelle|Tuba (instrument)|Tuba de plongée|Tuque|Télescope|Téléavertisseur|Télécommande|Télégraphe|Téléphone intelligent|Téléphérique|Téléviseur|Ukulélé|Vadrouille|Valise|Vase|Ventilateur|Verre à vin|Vilebrequin|Violon|Violoncelle|Vis|Vitrail|Voilier|Voiturette de golf|Volant|Volant de badminton|Vélo|Wagon|Webcam|Wok|Xylophone|Yo-yo|Yourte|Échelle|Économe|Écran d'ordinateur|Écrou|Émetteur-récepteur portatif|Éolienne|Épingle de sûreté|Épingle à linge|Éponge|Épouvantail|Éprouvette|Équerre|Étau|Éventail",
+  "Dans la maison": "Aimant|Ampoule électrique|Appareil photo|Aquarium|Armoire|Aspirateur|Assiette|Baguettes|Baignoire|Balai|Balance de cuisine|Banc|Barbecue|Batteur électrique|Berceau|Bibliothèque (meuble)|Bigoudi|Blaireau à raser|Bocal en verre|Bol|Bouilloire|Boîte de conserve|Brosse à cheveux|Brosse à dents|Bureau (meuble)|Cadenas|Cadre|Cafetière italienne|Cafetière à piston|Cage à oiseaux|Canapé|Carafe|Casse-noix|Casserole|Chaise|Chaise berçante|Chandelle|Charnière|Chope|Cintre|Ciseaux|Coffre|Commode|Coquetier|Corde à linge|Coupe-ongles|Courtepointe|Couteau de chef|Crayon|Cuillère|Cuillère à miel|Cuisinière|Douche|Dé à coudre|Détecteur de fumée|Emporte-pièce|Entonnoir|Extincteur|Fauteuil|Fer à repasser|Flacon de parfum|Fouet de cuisine|Four à micro-ondes|Fourchette|Foyer|Friteuse|Gaufrier|Glacière|Globe terrestre|Gourde|Grille-pain|Hamac|Heurtoir de porte|Horloge coucou|Horloge grand-père|Interrupteur|Journal|Lampe de bureau|Lampe de poche|Lampe à l'huile|Lampe à lave|Lanterne|Lavabo|Lave-vaisselle|Laveuse|Lit|Lits superposés|Livre|Louche|Loupe|Lunettes|Lustre|Machine à coudre|Machine à espresso|Marmite à pression|Mijoteuse|Minuterie de cuisine|Miroir|Montre|Mortier et pilon|Moule à muffins|Moulin à café|Moulin à poivre|Mélangeur|Ordinateur portable|Oreiller|Ouvre-boîte|Paillasson|Paille|Panier à pique-nique|Parapluie|Passoire|Peigne|Piano|Pince de cuisine|Pince à épiler|Planche à découper|Planche à laver|Planche à repasser|Plumeau|Poignée de porte|Porte-manteau|Porte-parapluies|Porte-poussière|Pot à fleurs|Poubelle|Poêle à bois|Poêle à frire|Presse-ail|Prise de courant|Radiateur|Radio|Rasoir|Rideau|Robinet|Rouge à lèvres|Rouleau à pâtisserie|Râpe|Réfrigérateur|Réveille-matin|Sablier|Salière|Samovar|Savon|Seau|Seau à glace|Shaker à cocktail|Sonnette|Spatule|Sucrier|Sécheuse|Séchoir à cheveux|Table|Tabouret|Tapis|Tasse|Tasse à mesurer|Thermomètre|Thermos|Thermostat|Théière|Tire-bouchon|Tirelire|Toilette|Tonneau|Tourne-disque|Télécommande|Téléviseur|Vadrouille|Vase|Ventilateur|Verre à vin|Wok|Économe|Épingle à linge|Éponge",
+  "Cuisine": "Ail|Ananas|Arachide|Artichaut|Asperge|Assiette|Aubergine|Avocat|Baguettes|Balance de cuisine|Banane|Barbecue|Batteur électrique|Betterave|Bleuet|Bocal en verre|Bol|Bouilloire|Boîte de conserve|Brocoli|Cafetière italienne|Cafetière à piston|Carafe|Carambole|Carotte|Casse-noix|Casserole|Cerise|Chope|Chou-fleur|Citron|Citrouille|Concombre|Coquetier|Couteau de chef|Cuillère|Cuillère à miel|Cuisinière|Emporte-pièce|Entonnoir|Figue|Fouet de cuisine|Four à micro-ondes|Fourchette|Fraise|Framboise|Friteuse|Fruit du dragon|Gaufrier|Gingembre|Glacière|Gourde|Grenade (fruit)|Grille-pain|Kiwi (fruit)|Lave-vaisselle|Litchi|Louche|Machine à espresso|Mangue|Marmite à pression|Maïs|Melon d'eau|Mijoteuse|Minuterie de cuisine|Mortier et pilon|Moule à muffins|Moulin à café|Moulin à poivre|Mélangeur|Noix de coco|Oignon|Orange|Ouvre-boîte|Paille|Panier à pique-nique|Papaye|Passoire|Pince de cuisine|Planche à découper|Poire|Poivron|Pomme|Pomme de terre|Poêle à frire|Presse-ail|Pêche|Radis|Raisin|Rouleau à pâtisserie|Râpe|Réfrigérateur|Salière|Samovar|Seau à glace|Shaker à cocktail|Spatule|Sucrier|Tasse|Tasse à mesurer|Thermos|Théière|Tire-bouchon|Tomate|Tonneau|Verre à vin|Wok|Économe",
+  "Outils et jardin": "Ancre|Arroseur|Arrosoir|Boyau d'arrosage|Brasero|Brouette|Cadran solaire|Chalumeau|Charrue|Chaîne|Cisaille à haie|Ciseau à bois|Clou|Clé Allen|Clé à cliquet|Coffre à outils|Corde|Crochet|Enclume|Engrenage|Faucille|Faux|Fer à souder|Fil à plomb|Foret|Fourche|Fusible|Girouette|Hache|Lime|Maillet|Mangeoire à oiseaux|Marteau|Masse|Mousqueton|Multimètre|Niveau à bulle|Pelle|Perceuse|Pied à coulisse|Pile électrique|Pince|Pinceau|Pioche|Pistolet à colle|Ponceuse|Poulie|Rabot|Rallonge électrique|Ressort|Rondelle|Rouleau à peinture|Ruban adhésif|Ruban à mesurer|Ruche|Règle|Scie|Scie circulaire|Scie à métaux|Serre-joint|Soufflet|Souffleuse à neige|Sécateur|Tondeuse à gazon|Tournevis|Tronçonneuse|Truelle|Vilebrequin|Vis|Échelle|Écrou|Épouvantail|Équerre|Étau",
+  "Transport": "Ambulance|Astromobile|Autobus|Autobus scolaire|Automobile|Avion|Aviron (rame)|Aéroglisseur|Bougie d'allumage|Bouteur|Bouée|Bouée de sauvetage|Bétonnière|Calèche|Camion|Camion de pompiers|Camion à ordures|Canot|Chaloupe|Chariot d'épicerie|Chariot élévateur|Cric|Cône de signalisation|Deltaplane|Diable (chariot)|Dirigeable|Dépanneuse|Excavatrice|Fauteuil roulant|Fusée|Gilet de sauvetage|Gouvernail|Grue|Hélice|Hélicoptère|Karting|Kayak|Lampadaire|Locomotive à vapeur|Monocycle|Montgolfière|Moteur|Motocyclette|Motomarine|Motoneige|Navette spatiale|Panneau d'arrêt|Paquebot|Parachute|Parcomètre|Planche à roulettes|Planeur|Pneu|Pompe à essence|Porte-conteneurs|Pousse-pousse|Poussette|Pédalo|Quad|Remorqueur|Rouleau compresseur|Satellite|Scooter|Sous-marin|Tandem|Tracteur|Train à grande vitesse|Tramway|Traversier|Traîneau|Tricycle|Trottinette|Téléphérique|Voilier|Voiturette de golf|Volant|Vélo|Wagon",
+  "Techno et bureau": "Agrafeuse|Appareil photo|Baladeur|Barrette de mémoire|Borne d'arcade|Boulier|Cahier|Caisse enregistreuse|Calculatrice|Caméscope|Carte mère|Casque d'écoute|Casque de réalité virtuelle|Cassette VHS|Cassette audio|Chevalet|Ciseaux|Classeur|Classeur à anneaux|Clé USB|Coffre-fort|Compas|Console de jeu|Craie|Crayon|Crayon de cire|Câble réseau|Disque compact|Disque dur|Disque vinyle|Disquette|Distributrice|Drone|Détecteur de fumée|Encrier|Enveloppe|Globe terrestre|Guichet automatique|Haut-parleur|Imprimante|Journal|Juke-box|Lecteur de code-barres|Livre|Loupe|Machine à écrire|Marqueur|Microphone|Microscope|Montre intelligente|Mégaphone|Numériseur|Ordinateur portable|Palette de peintre|Panneau solaire|Perforatrice|Pince-notes|Pièce de monnaie|Plume d'oie|Porte-documents|Portefeuille|Processeur|Projecteur|Radio|Rapporteur d'angle|Routeur|Sac à dos|Souris d'ordinateur|Stylo à bille|Stylo-plume|Surligneur|Tableau noir|Taille-crayon|Tampon encreur|Thermostat|Timbre|Tirelire|Tourne-disque|Trombone à papier|Télescope|Téléavertisseur|Télécommande|Télégraphe|Téléphone intelligent|Téléviseur|Webcam|Écran d'ordinateur|Émetteur-récepteur portatif|Éolienne",
+  "Vêtements et accessoires": "Aiguille|Aiguilles à tricoter|Armure|Bague|Bobine de fil|Botte|Boucle d'oreille|Bouclier|Bracelet|Bretelles|Broche|Béquille|Béret|Canne|Casque de moto|Casque de pompier|Casquette|Ceinture|Chapeau de cowboy|Chapeau haut-de-forme|Chaussette|Collier|Couronne|Cravate|Diadème|Espadrille|Fermeture éclair|Foulard|Gants|Imperméable|Kilt|Kimono|Lunettes|Lunettes de soleil|Masque de plongée|Mitaines|Mocassin|Monocle|Montre|Montre de poche|Métier à tisser|Nœud papillon|Palmes|Parapluie|Parka|Patin à glace|Pelote de laine|Raquette à neige|Rouet|Sabot|Sac à main|Salopette|Sandale|Sombrero|Soulier à talon haut|Tablier|Tuba de plongée|Tuque|Valise|Épingle de sûreté|Éventail",
+  "Sciences et santé": "Aimant|Anémomètre|Appareil auditif|Astrolabe|Balance à plateaux|Baromètre|Bec Bunsen|Boulier|Boussole|Boîte de Petri|Bécher|Défibrillateur|Détecteur de métaux|Fiole conique|Jumelles|Kaléidoscope|Loupe|Microscope|Pansement|Pilule|Pipette|Prisme|Prothèse|Périscope|Sablier|Seringue|Sextant|Stéthoscope|Tensiomètre|Thermomètre|Trousse de premiers soins|Télescope|Éprouvette",
+  "Musique": "Accordéon|Accordéon diatonique|Banjo|Basson|Batterie (musique)|Bongos|Boîte à musique|Castagnettes|Clarinette|Clavecin|Cloche|Contrebasse|Cor français|Cornemuse|Cymbales|Diapason|Didgeridoo|Djembé|Flûte de Pan|Flûte traversière|Flûte à bec|Gong|Guimbarde|Guitare|Harmonica|Harpe|Hautbois|Lutrin|Mandoline|Maracas|Métronome|Ocarina|Orgue|Piano|Saxophone|Sitar|Tambourin|Timbales|Tourne-disque|Triangle (instrument)|Trombone (instrument)|Trompette|Tuba (instrument)|Ukulélé|Violon|Violoncelle|Xylophone",
+  "Sports et jeux": "Arc|Baby-foot|Backgammon|Balançoire|Balle de baseball|Balle de golf|Balle de tennis|Ballon de basketball|Ballon de soccer|Ballon gonflable|Bascule|Billes|Blocs Lego|Boomerang|Boule de quilles|Boule disco|Boule à neige|Bâton de baseball|Bâton de golf|Bâton de hockey|Canne à pêche|Canot|Carrousel|Cartes à jouer|Casse-tête|Cerceau|Cerf-volant|Cheval à bascule|Chronomètre|Corde à sauter|Cube Rubik|Dominos|Dés|Feux d'artifice|Flipper|Fléchettes|Frisbee|Gants de boxe|Glissoire|Gourdin de cirque|Grande roue|Haltère|Jeu de dames|Luge|Machine à sous|Marionnette|Masque|Montagnes russes|Médaille|Ourson en peluche|Patin à glace|Patins à roues alignées|Piñata|Planche de surf|Planche à neige|Planche à roulettes|Poupée|Poupées russes|Quille|Raquette de tennis|Raquette à neige|Roulette|Sac de couchage|Sac de frappe|Sifflet|Skis|Table de billard|Tente|Trampoline|Traîneau|Trophée|Volant de badminton|Vélo|Yo-yo",
+  "Dehors et constructions": "Antenne parabolique|Ascenseur|Banc|Barrage|Borne-fontaine|Cabine téléphonique|Cheminée|Château|Château d'eau|Clôture|Escalier en colimaçon|Escalier mécanique|Feu de circulation|Fontaine|Gargouille|Grange|Igloo|Lampadaire|Moulin à vent|Observatoire|Panneau d'arrêt|Paratonnerre|Parcomètre|Phare|Pont couvert|Pont suspendu|Porte tournante|Pyramide|Serre|Silo|Statue|Tipi|Totem|Vitrail|Yourte|Éolienne"
+};
+const ensembles = Object.fromEntries(Object.entries(THEMES).map(([nom, liste]) => [nom, new Set(liste.toLowerCase().split('|'))]));
+const themesChoisis = new Set();
+const cle = texte => texte.normalize('NFC').trim().toLowerCase();
+
+// Photos correspondant à au moins un des thèmes choisis (toutes si aucun)
+function selection() {
+  if (!themesChoisis.size) return photos;
+  return photos.filter(p => [...themesChoisis].some(nom => ensembles[nom].has(cle(p.reponse))));
+}
+
+function dessinerThemes() {
+  const zone = $('themes');
+  zone.textContent = '';
+  Object.keys(THEMES).forEach(nom => {
+    const n = photos.filter(p => ensembles[nom].has(cle(p.reponse))).length;
+    if (!n) themesChoisis.delete(nom);
+    const b = document.createElement('button');
+    b.textContent = nom + ' (' + n + ')';
+    b.disabled = !n;
+    b.classList.toggle('choisi', themesChoisis.has(nom));
+    b.onclick = () => {
+      if (!themesChoisis.delete(nom)) themesChoisis.add(nom);
+      majEtat();
+    };
+    zone.appendChild(b);
+  });
+}
+
+let mode = 'zoom', duree = 30;
+let pile = [], index = 0, joueurs = [];
+let img = null, effet = 'zoom', t = 0, enPause = false, dernier = 0;
+let tuiles = [], foyer = { x: .5, y: .5 };
+const petit = document.createElement('canvas');
+
+function melanger(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ---------- Accueil ---------- */
+let nomsSauves = [];
+try { nomsSauves = JSON.parse(localStorage.getItem('devinette-noms')) || []; } catch (e) {}
+for (let i = 0; i < 8; i++) {
+  const c = document.createElement('input');
+  c.type = 'text'; c.maxLength = 20; c.placeholder = 'Joueur ' + (i + 1); c.value = nomsSauves[i] || '';
+  $('noms').appendChild(c);
+}
+
+function majEtat() {
+  dessinerThemes();
+  $('etat').textContent = photos.length
+    ? selection().length + ' photos dans la partie (sur ' + photos.length + '). Chacune apparaît une seule fois.'
+    : 'Aucune photo chargée. Clique sur « Choisir le dossier des photos ».';
+  $('demarrer').disabled = !photos.length;
+}
+
+function choisirMode(m) {
+  mode = m;
+  $('choixMode').value = m;
+  document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('choisi', x.dataset.mode === m));
+}
+$('modes').onclick = e => {
+  const b = e.target.closest('button');
+  if (b) choisirMode(b.dataset.mode);
+};
+// En pleine partie : on change l'effet sans perdre la progression ni la photo
+$('choixMode').onchange = () => {
+  choisirMode($('choixMode').value);
+  choisirEffet();
+  $('choixMode').blur();
+};
+
+function reglerDuree(v) {
+  duree = Number(v);
+  document.querySelectorAll('.duree').forEach(x => x.value = duree);
+  document.querySelectorAll('.valDuree').forEach(x => x.textContent = duree + ' s');
+}
+document.querySelectorAll('.duree').forEach(x => x.oninput = () => reglerDuree(x.value));
+
+// Solution de rechange : lire un dossier choisi à la main
+function lireCorrige(texte) {
+  const lignes = texte.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
+  if (!lignes.length) return {};
+  const sep = lignes[0].includes(';') ? ';' : ',';
+  const decouper = l => [...l.matchAll(new RegExp('(?:^|' + sep + ')(?:"((?:[^"]|"")*)"|([^' + sep + ']*))', 'g'))]
+    .map(m => m[1] !== undefined ? m[1].replace(/""/g, '"') : m[2]);
+  const entetes = decouper(lignes[0]);
+  const f = entetes.indexOf('Fichier'), r = entetes.indexOf('Reponse');
+  const corrige = {};
+  lignes.slice(1).forEach(l => { const c = decouper(l); corrige[c[f]] = c[r]; });
+  return corrige;
+}
+
+$('choisirDossier').onclick = () => $('dossier').click();
+$('dossier').onchange = async e => {
+  // Seulement le dossier choisi, pas ses sous-dossiers
+  const fichiers = [...e.target.files].filter(f => f.webkitRelativePath.split('/').length === 2);
+  const csv = fichiers.find(f => f.name.toLowerCase() === 'reponses.csv');
+  const corrige = csv ? lireCorrige(await csv.text()) : {};
+  photos = fichiers.filter(f => /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name))
+    .map(f => ({ src: URL.createObjectURL(f), reponse: corrige[f.name] || f.name.replace(/\.[^.]+$/, '') }));
+  majEtat();
+};
+
+/* ---------- Partie ---------- */
+$('demarrer').onclick = () => {
+  const noms = [...$('noms').children].map(c => c.value.trim());
+  try { localStorage.setItem('devinette-noms', JSON.stringify(noms)); } catch (e) {}
+  joueurs = noms.filter(Boolean).map(nom => ({ nom, points: 0 }));
+  pile = melanger([...selection()]);
+  index = 0;
+  $('accueil').hidden = true;
+  $('jeu').hidden = false;
+  dessinerScores();
+  charger();
+};
+
+function dessinerScores() {
+  const zone = $('scores');
+  zone.textContent = '';
+  if (!joueurs.length) zone.textContent = 'Aucun joueur inscrit.';
+  joueurs.forEach(j => {
+    const carte = document.createElement('div');
+    carte.className = 'joueur';
+    carte.innerHTML = '<div class="nom"></div><div class="pts"></div><div class="btns"></div>';
+    carte.querySelector('.nom').textContent = j.nom;
+    carte.querySelector('.pts').textContent = j.points;
+    [['+1', 1], ['+2', 2], ['−1', -1]].forEach(([texte, n]) => {
+      const b = document.createElement('button');
+      b.textContent = texte;
+      b.onclick = () => { j.points += n; dessinerScores(); };
+      carte.querySelector('.btns').appendChild(b);
+    });
+    zone.appendChild(carte);
+  });
+}
+
+function choisirEffet() {
+  effet = mode === 'mixte' ? ['zoom', 'flou', 'tuiles', 'pixel'][Math.floor(Math.random() * 4)] : mode;
+}
+
+function preparerEffet() {
+  annulerVerification();
+  choisirEffet();
+  t = 0; enPause = false;
+  $('pause').textContent = 'Pause';
+  $('reponse').hidden = true;
+  tuiles = melanger([...Array(12 * 8).keys()]);
+  foyer = { x: .25 + Math.random() * .5, y: .25 + Math.random() * .5 };
+}
+
+function charger() {
+  const photo = pile[index];
+  img = null;
+  preparerEffet();
+  $('compteur').textContent = (index + 1) + ' / ' + pile.length;
+  $('reponse').textContent = photo.reponse;
+  $('suivant').textContent = index === pile.length - 1 ? 'Voir le classement' : 'Photo suivante';
+  const i = new Image();
+  i.onload = () => { if (pile[index] === photo) img = i; };
+  i.onerror = () => { if (pile[index] === photo) $('compteur').textContent += ' (image illisible)'; };
+  i.src = photo.src;
+}
+
+function dessiner() {
+  const W = toile.clientWidth, H = toile.clientHeight;
+  if (toile.width !== W || toile.height !== H) { toile.width = W; toile.height = H; }
+  ctx.clearRect(0, 0, W, H);
+  if (!img) return;
+
+  const e = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+  const w = img.naturalWidth * e, h = img.naturalHeight * e;
+  const x = (W - w) / 2, y = (H - h) / 2;
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.imageSmoothingEnabled = true;
+
+  if (t >= 1) {
+    ctx.drawImage(img, x, y, w, h);
+  } else if (effet === 'zoom') {
+    const z = Math.pow(14, 1 - t);                       // de 14x à 1x
+    const sw = img.naturalWidth / z, sh = img.naturalHeight / z;
+    const sx = foyer.x * (img.naturalWidth - sw), sy = foyer.y * (img.naturalHeight - sh);
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  } else if (effet === 'flou') {
+    const rayon = w * .08 * Math.pow(1 - t, 2);
+    ctx.filter = 'blur(' + rayon + 'px)';
+    ctx.drawImage(img, x - rayon * 2, y - rayon * 2, w + rayon * 4, h + rayon * 4);
+  } else if (effet === 'pixel') {
+    const colonnes = Math.max(6, Math.round(6 * Math.pow(w / 24, t)));
+    petit.width = colonnes;
+    petit.height = Math.max(1, Math.round(colonnes * h / w));
+    petit.getContext('2d').drawImage(img, 0, 0, petit.width, petit.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(petit, x, y, w, h);
+  } else {                                               // tuiles
+    ctx.drawImage(img, x, y, w, h);
+    const tw = w / 12, th = h / 8;
+    ctx.fillStyle = '#34305f';
+    ctx.strokeStyle = '#12102a';
+    ctx.lineWidth = 2;
+    tuiles.slice(Math.floor(t * tuiles.length)).forEach(n => {
+      const cx = x + (n % 12) * tw, cy = y + Math.floor(n / 12) * th;
+      ctx.fillRect(cx, cy, tw + 1, th + 1);
+      ctx.strokeRect(cx, cy, tw, th);
+    });
+  }
+  ctx.restore();
+}
+
+function boucle(maintenant) {
+  const ecoule = Math.min((maintenant - dernier) / 1000, .1);
+  dernier = maintenant;
+  if (!$('jeu').hidden) {
+    if (img && !enPause && t < 1) t = Math.min(1, t + ecoule / duree);
+    $('barre').style.width = (t * 100) + '%';
+    dessiner();
+  }
+  requestAnimationFrame(boucle);
+}
+
+/* ---------- Vérification secrète : les joueurs ferment les yeux ---------- */
+const DELAI_FERMER = 5, DELAI_REPONSE = 3;
+let etape = null, minuterie = null, pauseAvant = false;   // etape : null, 'fermer', 'secret', 'rouvrir', 'verdict'
+
+function decompte(secondes, suite) {
+  clearInterval(minuterie);
+  $('secretGros').textContent = secondes;
+  minuterie = setInterval(() => {
+    secondes--;
+    if (secondes > 0) $('secretGros').textContent = secondes;
+    else { clearInterval(minuterie); suite(); }
+  }, 1000);
+}
+
+function verifier() {
+  if (etape || !$('reponse').hidden) return;
+  pauseAvant = enPause;
+  enPause = true;
+  etape = 'fermer';
+  $('secret').hidden = false;
+  $('secretTitre').textContent = 'Fermez les yeux!';
+  $('secretTexte').textContent = 'La réponse s\u2019affichera pour le meneur de jeu seulement.';
+  decompte(DELAI_FERMER, () => {
+    etape = 'secret';
+    $('secretTitre').textContent = 'Gardez les yeux fermés!';
+    $('secretGros').textContent = pile[index].reponse;
+    minuterie = setTimeout(rouvrir, DELAI_REPONSE * 1000);
+    $('secretTexte').textContent = '';
+  });
+}
+
+function rouvrir() {
+  etape = 'rouvrir';
+  $('secretTitre').textContent = 'Ouvrez les yeux dans…';
+  $('secretTexte').textContent = '';
+  decompte(3, () => {
+    etape = 'verdict';
+    $('secret').hidden = true;
+    $('verdict').hidden = false;
+  });
+}
+
+function annulerVerification() {
+  if (!etape) return;
+  clearInterval(minuterie);
+  etape = null;
+  $('secret').hidden = $('verdict').hidden = true;
+  enPause = pauseAvant;
+}
+
+function bonneReponse() { annulerVerification(); reveler(); }
+
+$('verifier').onclick = () => { $('verifier').blur(); verifier(); };
+$('annuler').onclick = annulerVerification;
+$('bonne').onclick = bonneReponse;
+$('mauvaise').onclick = annulerVerification;
+
+/* ---------- Commandes ---------- */
+function basculerPause() {
+  enPause = !enPause;
+  $('pause').textContent = enPause ? 'Continuer' : 'Pause';
+}
+function reveler() { t = 1; $('reponse').hidden = false; }
+function suivant() {
+  if (index < pile.length - 1) { index++; charger(); } else terminer();
+}
+function terminer() {
+  annulerVerification();
+  $('jeu').hidden = true;
+  $('fin').hidden = false;
+  const zone = $('classement');
+  zone.textContent = joueurs.length ? '' : 'Partie terminée.';
+  [...joueurs].sort((a, b) => b.points - a.points).forEach(j => {
+    const ligne = document.createElement('div');
+    ligne.className = 'classement';
+    const nom = document.createElement('span'), pts = document.createElement('strong');
+    nom.textContent = j.nom; pts.textContent = j.points + ' pts';
+    ligne.append(nom, pts);
+    zone.appendChild(ligne);
+  });
+}
+function pleinEcran() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+
+$('pause').onclick = basculerPause;
+$('reveler').onclick = reveler;
+$('suivant').onclick = suivant;
+$('recommencer').onclick = preparerEffet;
+$('plein').onclick = pleinEcran;
+$('terminer').onclick = () => { if (confirm('Terminer la partie?')) terminer(); };
+$('nouvelle').onclick = () => { $('fin').hidden = true; $('accueil').hidden = false; };
+
+document.addEventListener('keydown', e => {
+  if ($('jeu').hidden || e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (etape) {                       // pendant une vérification, les autres touches sont bloquées
+    if (k === 'escape') annulerVerification();
+    else if (etape === 'verdict' && k === 'o') bonneReponse();
+    else if (etape === 'verdict' && k === 'n') annulerVerification();
+    e.preventDefault();
+    return;
+  }
+  if (k === 'v') verifier();
+  else if (k === ' ') basculerPause();
+  else if (k === 'enter') reveler();
+  else if (k === 'arrowright') suivant();
+  else if (k === 'f') pleinEcran();
+  else return;
+  e.preventDefault();
+});
+
+reglerDuree(30);
+majEtat();
+requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

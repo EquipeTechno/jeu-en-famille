@@ -1,0 +1,534 @@
+﻿# Un objet par ligne : Réponse|Titre de l'article Wikipédia anglais
+Poêle à frire|Frying pan
+Casserole|Cookware and bakeware
+Wok|Wok
+Marmite à pression|Pressure cooking
+Louche|Ladle
+Spatule|Spatula
+Pince de cuisine|Tongs
+Couteau de chef|Chef's knife
+Planche à découper|Cutting board
+Économe|Peeler
+Presse-ail|Garlic press
+Casse-noix|Nutcracker
+Mortier et pilon|Mortar and pestle
+Entonnoir|Funnel
+Tasse à mesurer|Measuring cup
+Bol|Bowl
+Assiette|Plate (dishware)
+Verre à vin|Wine glass
+Chope|Beer stein
+Tasse|Teacup
+Carafe|Carafe
+Thermos|Vacuum flask
+Gourde|Water bottle
+Baguettes|Chopsticks
+Paille|Drinking straw
+Salière|Salt and pepper shakers
+Moulin à poivre|Burr mill
+Cafetière italienne|Moka pot
+Cafetière à piston|French press
+Machine à espresso|Espresso machine
+Moulin à café|Coffee grinder
+Four à micro-ondes|Microwave oven
+Réfrigérateur|Refrigerator
+Cuisinière|Kitchen stove
+Lave-vaisselle|Dishwasher
+Gaufrier|Waffle iron
+Batteur électrique|Mixer (appliance)
+Friteuse|Deep fryer
+Mijoteuse|Slow cooker
+Barbecue|Barbecue grill
+Panier à pique-nique|Picnic basket
+Glacière|Cooler
+Boîte de conserve|Steel and tin cans
+Bocal en verre|Mason jar
+Tonneau|Barrel
+Cuillère à miel|Honey dipper
+Emporte-pièce|Cookie cutter
+Moule à muffins|Muffin tin
+Balance de cuisine|Kitchen scale
+Minuterie de cuisine|Egg timer
+Coquetier|Egg cup
+Sucrier|Sugar bowl
+Samovar|Samovar
+Shaker à cocktail|Cocktail shaker
+Seau à glace|Ice bucket
+Chaise|Chair
+Tabouret|Stool
+Fauteuil|Armchair
+Canapé|Couch
+Banc|Bench (furniture)
+Table|Table (furniture)
+Bureau (meuble)|Desk
+Lit|Bed
+Lits superposés|Bunk bed
+Berceau|Infant bed
+Hamac|Hammock
+Commode|Chest of drawers
+Armoire|Armoire
+Bibliothèque (meuble)|Bookcase
+Coffre|Chest (furniture)
+Miroir|Mirror
+Horloge grand-père|Longcase clock
+Horloge coucou|Cuckoo clock
+Lampe de bureau|Balanced-arm lamp
+Lustre|Chandelier
+Lanterne|Lantern
+Lampe à lave|Lava lamp
+Ventilateur|Fan (machine)
+Radiateur|Radiator
+Foyer|Fireplace
+Poêle à bois|Wood-burning stove
+Tapis|Carpet
+Rideau|Curtain
+Oreiller|Pillow
+Courtepointe|Quilt
+Vase|Vase
+Pot à fleurs|Flowerpot
+Aquarium|Aquarium
+Cage à oiseaux|Birdcage
+Cadre|Picture frame
+Porte-manteau|Hatstand
+Porte-parapluies|Umbrella stand
+Paillasson|Doormat
+Poignée de porte|Door handle
+Heurtoir de porte|Door knocker
+Sonnette|Doorbell
+Charnière|Hinge
+Interrupteur|Light switch
+Prise de courant|AC power plugs and sockets
+Robinet|Tap (valve)
+Lavabo|Sink
+Baignoire|Bathtub
+Douche|Shower
+Toilette|Flush toilet
+Laveuse|Washing machine
+Sécheuse|Clothes dryer
+Planche à repasser|Ironing board
+Corde à linge|Clothes line
+Planche à laver|Washboard
+Cintre|Clothes hanger
+Poubelle|Waste container
+Porte-poussière|Dustpan
+Vadrouille|Mop
+Seau|Bucket
+Plumeau|Feather duster
+Éponge|Sponge (tool)
+Savon|Soap
+Rasoir|Razor
+Blaireau à raser|Shaving brush
+Séchoir à cheveux|Hair dryer
+Brosse à cheveux|Hairbrush
+Bigoudi|Hair roller
+Coupe-ongles|Nail clipper
+Pince à épiler|Tweezers
+Rouge à lèvres|Lipstick
+Flacon de parfum|Perfume
+Maillet|Mallet
+Masse|Sledgehammer
+Pioche|Pickaxe
+Scie à métaux|Hacksaw
+Tronçonneuse|Chainsaw
+Scie circulaire|Circular saw
+Rabot|Plane (tool)
+Ciseau à bois|Chisel
+Lime|File (tool)
+Étau|Vise
+Serre-joint|C-clamp
+Clé à cliquet|Socket wrench
+Clé Allen|Hex key
+Vilebrequin|Brace (tool)
+Foret|Drill bit
+Ponceuse|Sander
+Fer à souder|Soldering iron
+Chalumeau|Blowtorch
+Enclume|Anvil
+Soufflet|Bellows
+Niveau à bulle|Spirit level
+Ruban à mesurer|Tape measure
+Règle|Ruler
+Équerre|Set square
+Pied à coulisse|Calipers
+Fil à plomb|Plumb bob
+Truelle|Trowel
+Rouleau à peinture|Paint roller
+Pinceau|Paintbrush
+Pistolet à colle|Hot-melt adhesive
+Ruban adhésif|Adhesive tape
+Clou|Nail (fastener)
+Vis|Screw
+Écrou|Nut (hardware)
+Rondelle|Washer (hardware)
+Ressort|Spring (device)
+Engrenage|Gear
+Poulie|Pulley
+Chaîne|Chain
+Corde|Rope
+Crochet|Hook
+Mousqueton|Carabiner
+Coffre à outils|Toolbox
+Multimètre|Multimeter
+Pile électrique|Electric battery
+Rallonge électrique|Extension cord
+Fusible|Fuse (electrical)
+Fourche|Pitchfork
+Faux|Scythe
+Faucille|Sickle
+Sécateur|Pruning shears
+Cisaille à haie|Hedge trimmer
+Tondeuse à gazon|Lawn mower
+Souffleuse à neige|Snow blower
+Charrue|Plough
+Arroseur|Irrigation sprinkler
+Boyau d'arrosage|Garden hose
+Épouvantail|Scarecrow
+Ruche|Beehive
+Mangeoire à oiseaux|Bird feeder
+Girouette|Weather vane
+Cadran solaire|Sundial
+Brasero|Brazier
+Automobile|Car
+Camion|Truck
+Autobus|Bus
+Autobus scolaire|School bus
+Motocyclette|Motorcycle
+Scooter|Scooter (motorcycle)
+Trottinette|Kick scooter
+Tricycle|Tricycle
+Monocycle|Unicycle
+Tandem|Tandem bicycle
+Poussette|Baby transport
+Fauteuil roulant|Wheelchair
+Chariot d'épicerie|Shopping cart
+Diable (chariot)|Hand truck
+Chariot élévateur|Forklift
+Bouteur|Bulldozer
+Excavatrice|Excavator
+Grue|Crane (machine)
+Bétonnière|Concrete mixer
+Rouleau compresseur|Road roller
+Camion à ordures|Garbage truck
+Camion de pompiers|Fire engine
+Ambulance|Ambulance
+Dépanneuse|Tow truck
+Motoneige|Snowmobile
+Quad|All-terrain vehicle
+Voiturette de golf|Golf cart
+Karting|Kart racing
+Calèche|Carriage
+Pousse-pousse|Rickshaw
+Tramway|Tram
+Train à grande vitesse|High-speed rail
+Wagon|Railroad car
+Téléphérique|Aerial tramway
+Avion|Airplane
+Planeur|Glider (aircraft)
+Deltaplane|Hang gliding
+Parachute|Parachute
+Dirigeable|Airship
+Fusée|Rocket
+Satellite|Satellite
+Navette spatiale|Space Shuttle
+Astromobile|Rover (space exploration)
+Kayak|Kayak
+Chaloupe|Rowing
+Aviron (rame)|Oar
+Pédalo|Pedalo
+Motomarine|Personal watercraft
+Paquebot|Cruise ship
+Porte-conteneurs|Container ship
+Traversier|Ferry
+Remorqueur|Tugboat
+Aéroglisseur|Hovercraft
+Gouvernail|Ship's wheel
+Hélice|Propeller
+Bouée de sauvetage|Lifebuoy
+Gilet de sauvetage|Personal flotation device
+Bouée|Buoy
+Volant|Steering wheel
+Pneu|Tire
+Moteur|Engine
+Bougie d'allumage|Spark plug
+Cric|Jack (device)
+Pompe à essence|Fuel dispenser
+Cône de signalisation|Traffic cone
+Panneau d'arrêt|Stop sign
+Parcomètre|Parking meter
+Lampadaire|Street light
+Ordinateur portable|Laptop
+Souris d'ordinateur|Computer mouse
+Imprimante|Printer (computing)
+Numériseur|Image scanner
+Clé USB|USB flash drive
+Disquette|Floppy disk
+Disque compact|Compact disc
+Disque vinyle|Phonograph record
+Cassette audio|Cassette tape
+Cassette VHS|VHS
+Disque dur|Hard disk drive
+Carte mère|Motherboard
+Processeur|Central processing unit
+Barrette de mémoire|DIMM
+Routeur|Router (computing)
+Câble réseau|Ethernet
+Projecteur|Video projector
+Écran d'ordinateur|Computer monitor
+Webcam|Webcam
+Casque d'écoute|Headphones
+Haut-parleur|Loudspeaker
+Microphone|Microphone
+Mégaphone|Megaphone
+Radio|Radio receiver
+Téléviseur|Television set
+Télécommande|Remote control
+Téléphone intelligent|Smartphone
+Téléavertisseur|Pager
+Émetteur-récepteur portatif|Walkie-talkie
+Télégraphe|Electrical telegraph
+Baladeur|Walkman
+Juke-box|Jukebox
+Caméscope|Camcorder
+Drone|Unmanned aerial vehicle
+Montre intelligente|Smartwatch
+Casque de réalité virtuelle|Virtual reality headset
+Console de jeu|Video game console
+Borne d'arcade|Arcade cabinet
+Guichet automatique|Automated teller machine
+Distributrice|Vending machine
+Caisse enregistreuse|Cash register
+Lecteur de code-barres|Barcode reader
+Panneau solaire|Solar panel
+Éolienne|Wind turbine
+Détecteur de fumée|Smoke detector
+Thermostat|Thermostat
+Crayon|Pencil
+Stylo à bille|Ballpoint pen
+Surligneur|Highlighter
+Marqueur|Marker pen
+Craie|Chalk
+Crayon de cire|Crayon
+Plume d'oie|Quill
+Encrier|Inkwell
+Compas|Compass (drawing tool)
+Rapporteur d'angle|Protractor
+Palette de peintre|Palette (painting)
+Chevalet|Easel
+Tableau noir|Blackboard
+Cahier|Notebook
+Livre|Book
+Journal|Newspaper
+Enveloppe|Envelope
+Timbre|Postage stamp
+Tampon encreur|Rubber stamp
+Perforatrice|Hole punch
+Pince-notes|Binder clip
+Classeur à anneaux|Ring binder
+Classeur|Filing cabinet
+Porte-documents|Briefcase
+Sac à dos|Backpack
+Coffre-fort|Safe
+Tirelire|Piggy bank
+Pièce de monnaie|Coin
+Portefeuille|Wallet
+Chapeau haut-de-forme|Top hat
+Chapeau de cowboy|Cowboy hat
+Sombrero|Sombrero
+Casquette|Baseball cap
+Tuque|Beanie
+Béret|Beret
+Couronne|Crown
+Diadème|Tiara
+Casque de moto|Motorcycle helmet
+Casque de pompier|Firefighter's helmet
+Masque de plongée|Diving mask
+Palmes|Swimfin
+Tuba de plongée|Snorkeling
+Lunettes de soleil|Sunglasses
+Monocle|Monocle
+Cravate|Necktie
+Nœud papillon|Bow tie
+Ceinture|Belt (clothing)
+Bretelles|Suspenders
+Gants|Glove
+Mitaines|Mitten
+Foulard|Scarf
+Chaussette|Sock
+Botte|Boot
+Sandale|Sandal
+Sabot|Clog
+Espadrille|Sneakers
+Soulier à talon haut|High-heeled shoe
+Mocassin|Moccasin
+Kimono|Kimono
+Kilt|Kilt
+Salopette|Overall
+Tablier|Apron
+Parka|Parka
+Imperméable|Raincoat
+Armure|Armour
+Bouclier|Shield
+Éventail|Hand fan
+Sac à main|Handbag
+Valise|Suitcase
+Bague|Ring (jewellery)
+Collier|Necklace
+Boucle d'oreille|Earring
+Bracelet|Bracelet
+Broche|Brooch
+Montre de poche|Pocket watch
+Canne|Assistive cane
+Béquille|Crutch
+Épingle de sûreté|Safety pin
+Aiguille|Sewing needle
+Bobine de fil|Bobbin
+Rouet|Spinning wheel
+Métier à tisser|Loom
+Pelote de laine|Yarn
+Aiguilles à tricoter|Knitting needle
+Seringue|Syringe
+Tensiomètre|Sphygmomanometer
+Pansement|Adhesive bandage
+Pilule|Tablet (pharmacy)
+Trousse de premiers soins|First aid kit
+Défibrillateur|Automated external defibrillator
+Prothèse|Prosthesis
+Appareil auditif|Hearing aid
+Fiole conique|Erlenmeyer flask
+Bécher|Beaker (laboratory equipment)
+Éprouvette|Test tube
+Boîte de Petri|Petri dish
+Bec Bunsen|Bunsen burner
+Pipette|Pipette
+Balance à plateaux|Weighing scale
+Sextant|Sextant
+Astrolabe|Astrolabe
+Baromètre|Barometer
+Anémomètre|Anemometer
+Périscope|Periscope
+Kaléidoscope|Kaleidoscope
+Prisme|Prism (optics)
+Détecteur de métaux|Metal detector
+Violoncelle|Cello
+Contrebasse|Double bass
+Ukulélé|Ukulele
+Mandoline|Mandolin
+Sitar|Sitar
+Orgue|Organ (music)
+Clavecin|Harpsichord
+Accordéon diatonique|Melodeon
+Clarinette|Clarinet
+Hautbois|Oboe
+Basson|Bassoon
+Trombone (instrument)|Trombone
+Tuba (instrument)|Tuba
+Cor français|French horn
+Flûte de Pan|Pan flute
+Flûte à bec|Recorder (musical instrument)
+Ocarina|Ocarina
+Didgeridoo|Didgeridoo
+Tambourin|Tambourine
+Bongos|Bongo drum
+Djembé|Djembe
+Timbales|Timpani
+Cymbales|Cymbal
+Gong|Gong
+Triangle (instrument)|Triangle (musical instrument)
+Maracas|Maraca
+Castagnettes|Castanets
+Cloche|Bell
+Guimbarde|Jew's harp
+Diapason|Tuning fork
+Boîte à musique|Music box
+Lutrin|Music stand
+Ballon de soccer|Ball (association football)
+Ballon de basketball|Basketball (ball)
+Balle de baseball|Baseball (ball)
+Balle de tennis|Tennis ball
+Balle de golf|Golf ball
+Bâton de golf|Golf club
+Bâton de hockey|Hockey stick
+Bâton de baseball|Baseball bat
+Raquette de tennis|Racket (sports equipment)
+Volant de badminton|Shuttlecock
+Quille|Bowling pin
+Boule de quilles|Bowling ball
+Table de billard|Billiard table
+Fléchettes|Darts
+Arc|Bow and arrow
+Skis|Ski
+Planche à neige|Snowboard
+Planche de surf|Surfboard
+Patins à roues alignées|Inline skates
+Luge|Luge
+Haltère|Dumbbell
+Trampoline|Trampoline
+Sac de frappe|Punching bag
+Gants de boxe|Boxing glove
+Canne à pêche|Fishing rod
+Tente|Tent
+Sac de couchage|Sleeping bag
+Gourdin de cirque|Juggling club
+Cerceau|Hula hoop
+Corde à sauter|Skip rope
+Frisbee|Frisbee
+Boomerang|Boomerang
+Trophée|Trophy
+Médaille|Medal
+Sifflet|Whistle
+Chronomètre|Stopwatch
+Ourson en peluche|Teddy bear
+Poupée|Doll
+Poupées russes|Matryoshka doll
+Marionnette|Marionette
+Cheval à bascule|Rocking horse
+Billes|Marble (toy)
+Cube Rubik|Rubik's Cube
+Casse-tête|Jigsaw puzzle
+Cartes à jouer|Playing card
+Jeu de dames|Draughts
+Backgammon|Backgammon
+Roulette|Roulette
+Machine à sous|Slot machine
+Flipper|Pinball
+Baby-foot|Table football
+Blocs Lego|Lego
+Balançoire|Swing (seat)
+Glissoire|Playground slide
+Bascule|Seesaw
+Carrousel|Carousel
+Grande roue|Ferris wheel
+Montagnes russes|Roller coaster
+Piñata|Piñata
+Ballon gonflable|Balloon
+Feux d'artifice|Fireworks
+Masque|Mask
+Boule à neige|Snow globe
+Boule disco|Disco ball
+Totem|Totem pole
+Fontaine|Fountain
+Statue|Statue
+Pont suspendu|Suspension bridge
+Pont couvert|Covered bridge
+Igloo|Igloo
+Tipi|Tipi
+Yourte|Yurt
+Château|Castle
+Pyramide|Pyramid
+Barrage|Dam
+Silo|Silo
+Grange|Barn
+Château d'eau|Water tower
+Serre|Greenhouse
+Cabine téléphonique|Telephone booth
+Clôture|Fence
+Escalier en colimaçon|Stairs
+Escalier mécanique|Escalator
+Ascenseur|Elevator
+Porte tournante|Revolving door
+Vitrail|Stained glass
+Gargouille|Gargoyle
+Cheminée|Chimney
+Paratonnerre|Lightning rod
+Antenne parabolique|Satellite dish
+Observatoire|Observatory
